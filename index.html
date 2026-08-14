@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sevora — Book local barbers, stylists & more in Philadelphia</title>
+<meta name="description" content="Sevora connects Philadelphia with local barbers, stylists, photographers, nail artists and trainers. Book in seconds. Built in English and Spanish." />
+
+<meta property="og:title" content="Sevora — Philly's booking app" />
+<meta property="og:description" content="Book barbers, stylists, photographers and trainers across Philadelphia. In English and Spanish." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://sevora.me" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --cream:#FAF8F4;
+    --cream-deep:#F2EEE6;
+    --navy:#16233A;
+    --navy-soft:#2A3A56;
+    --gold:#C0993F;
+    --gold-light:#E0C177;
+    --ink:#1A1A1A;
+    --muted:#6B6558;
+    --line:rgba(22,35,58,.10);
+    --white:#fff;
+
+    --display:"Fraunces",Georgia,serif;
+    --body:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+
+    --pad:clamp(20px,5vw,40px);
+    --maxw:1080px;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:var(--body);
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{color:inherit;}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px;}
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding-left:var(--pad);padding-right:var(--pad);}
+
+  .eyebrow{
+    font-size:11px;font-weight:600;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--gold);
+  }
+
+  /* ---------- NAV ---------- */
+  .nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(250,248,244,.82);
+    backdrop-filter:saturate(160%) blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-in{
+    max-width:var(--maxw);margin:0 auto;
+    padding:14px var(--pad);
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+  }
+  .mark{
+    font-family:var(--display);font-style:italic;
+    font-size:26px;font-weight:500;color:var(--navy);
+    letter-spacing:-.02em;text-decoration:none;
+  }
+  .nav-links{display:flex;align-items:center;gap:26px;}
+  .nav-links a{
+    font-size:14px;color:var(--navy);opacity:.72;
+    text-decoration:none;font-weight:500;
+  }
+  .nav-links a:hover{opacity:1;}
+  @media(max-width:680px){ .nav-links a.hide-sm{display:none;} }
+
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    font-family:var(--body);font-size:14px;font-weight:600;
+    padding:11px 20px;border-radius:999px;border:1px solid transparent;
+    text-decoration:none;cursor:pointer;
+    transition:transform .18s ease, background .18s ease, opacity .18s ease;
+  }
+  .btn:active{transform:scale(.97);}
+  .btn-solid{background:var(--navy);color:var(--white);}
+  .btn-solid:hover{background:var(--navy-soft);}
+  .btn-ghost{background:transparent;color:var(--navy);border-color:var(--line);}
+  .btn-ghost:hover{background:var(--cream-deep);}
+
+  /* ---------- HERO ---------- */
+  .hero{padding:clamp(56px,10vw,110px) 0 clamp(48px,7vw,80px);}
+  .hero h1{
+    font-family:var(--display);
+    font-size:clamp(40px,7.4vw,74px);
+    font-weight:400;
+    line-height:1.04;
+    letter-spacing:-.025em;
+    color:var(--navy);
+    max-width:15ch;
+    font-variation-settings:"SOFT" 20,"WONK" 1;
+  }
+  .hero h1 em{font-style:italic;color:var(--gold);}
+  .hero p.lede{
+    margin-top:22px;max-width:46ch;
+    font-size:clamp(16px,2.1vw,19px);
+    color:var(--muted);line-height:1.62;
+  }
+  .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px;align-items:center;}
+  .note{font-size:13px;color:var(--muted);}
+
+  /* ---------- SIGNATURE: concierge bar ---------- */
+  .concierge-shell{margin-top:clamp(44px,7vw,66px);position:relative;}
+  .concierge{
+    position:relative;
+    background:var(--white);
+    border-radius:22px;
+    padding:20px 22px;
+    display:flex;align-items:flex-start;gap:14px;
+    box-shadow:0 18px 46px rgba(22,35,58,.09);
+  }
+  /* rotating gold border — the app's snake glow */
+  .concierge::before{
+    content:"";position:absolute;inset:-1.5px;border-radius:23.5px;
+    background:conic-gradient(from var(--angle),
+      transparent 0deg, transparent 40deg,
+      var(--gold-light) 88deg, var(--gold) 118deg,
+      var(--gold-light) 148deg, transparent 196deg, transparent 360deg);
+    z-index:-1;
+    animation:spin 6s linear infinite;
+  }
+  @property --angle{syntax:'<angle>';initial-value:0deg;inherits:false;}
+  @keyframes spin{to{--angle:360deg;}}
+  .spark{
+    flex-shrink:0;margin-top:3px;width:16px;height:16px;color:var(--gold);
+  }
+  .typed{
+    font-size:clamp(15px,2vw,17px);color:var(--navy);
+    min-height:1.6em;line-height:1.6;
+  }
+  .caret{
+    display:inline-block;width:2px;height:1.05em;
+    background:var(--navy);vertical-align:-.18em;margin-left:2px;
+    animation:blink 1.05s step-end infinite;
+  }
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;}
+  .chip{
+    font-size:12.5px;font-weight:500;color:var(--navy);
+    background:rgba(255,255,255,.7);
+    border:1px solid var(--line);
+    padding:7px 13px;border-radius:999px;
+  }
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:clamp(56px,9vw,96px) 0;}
+  .sec-head{max-width:52ch;}
+  .sec-head h2{
+    font-family:var(--display);font-weight:400;
+    font-size:clamp(29px,4.6vw,44px);line-height:1.12;
+    letter-spacing:-.02em;color:var(--navy);margin-top:12px;
+    font-variation-settings:"SOFT" 20,"WONK" 1;
+  }
+  .sec-head p{margin-top:14px;color:var(--muted);font-size:16.5px;}
+
+  .divider{height:1px;background:var(--line);}
+
+  /* steps — a real sequence, so numbers carry meaning */
+  .steps{
+    margin-top:44px;display:grid;gap:2px;
+    background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden;
+    grid-template-columns:repeat(3,1fr);
+  }
+  @media(max-width:760px){ .steps{grid-template-columns:1fr;} }
+  .step{background:var(--cream);padding:30px 26px;}
+  .step .num{
+    font-family:var(--display);font-size:15px;font-weight:600;
+    color:var(--gold);letter-spacing:.04em;
+  }
+  .step h3{
+    font-family:var(--display);font-weight:500;
+    font-size:21px;color:var(--navy);margin-top:12px;letter-spacing:-.01em;
+  }
+  .step p{margin-top:9px;color:var(--muted);font-size:15px;}
+
+  /* provider band */
+  .band{background:var(--navy);color:var(--cream);border-radius:24px;padding:clamp(34px,5vw,58px);}
+  .band h2{
+    font-family:var(--display);font-weight:400;color:var(--cream);
+    font-size:clamp(28px,4.4vw,42px);line-height:1.14;letter-spacing:-.02em;margin-top:12px;
+    font-variation-settings:"SOFT" 20,"WONK" 1;
+  }
+  .band .eyebrow{color:var(--gold-light);}
+  .band > p{margin-top:14px;color:rgba(250,248,244,.72);max-width:50ch;font-size:16.5px;}
+
+  .tiers{display:grid;gap:14px;margin-top:38px;grid-template-columns:repeat(3,1fr);}
+  @media(max-width:820px){ .tiers{grid-template-columns:1fr;} }
+  .tier{
+    background:rgba(255,255,255,.055);
+    border:1px solid rgba(224,193,119,.22);
+    border-radius:16px;padding:26px 24px;
+  }
+  .tier.mid{border-color:var(--gold);background:rgba(224,193,119,.09);}
+  .tier .name{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-light);}
+  .tier .price{
+    font-family:var(--display);font-size:38px;font-weight:400;
+    color:var(--cream);margin-top:12px;line-height:1;letter-spacing:-.02em;
+  }
+  .tier .price span{font-family:var(--body);font-size:14px;color:rgba(250,248,244,.55);font-weight:400;}
+  .tier ul{list-style:none;margin-top:20px;display:grid;gap:10px;}
+  .tier li{
+    font-size:14.5px;color:rgba(250,248,244,.82);
+    padding-left:20px;position:relative;line-height:1.5;
+  }
+  .tier li::before{
+    content:"";position:absolute;left:0;top:8px;
+    width:6px;height:6px;border-radius:50%;background:var(--gold);
+  }
+
+  /* bilingual */
+  .bilingual{display:grid;gap:34px;grid-template-columns:1fr 1fr;align-items:center;}
+  @media(max-width:820px){ .bilingual{grid-template-columns:1fr;} }
+  .lang-card{
+    background:var(--white);border:1px solid var(--line);
+    border-radius:18px;padding:28px;
+    box-shadow:0 10px 30px rgba(22,35,58,.05);
+  }
+  .lang-row{display:flex;gap:12px;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--line);}
+  .lang-row:last-child{border-bottom:0;padding-bottom:0;}
+  .lang-row:first-child{padding-top:0;}
+  .lang-tag{
+    font-size:10.5px;font-weight:600;letter-spacing:.1em;color:var(--gold);
+    flex-shrink:0;width:26px;
+  }
+  .lang-row p{font-size:15.5px;color:var(--navy);line-height:1.5;}
+
+  /* ---------- WAITLIST ---------- */
+  .signup{
+    background:var(--cream-deep);border:1px solid var(--line);
+    border-radius:24px;padding:clamp(32px,5vw,54px);text-align:center;
+  }
+  .signup h2{
+    font-family:var(--display);font-weight:400;
+    font-size:clamp(28px,4.4vw,42px);color:var(--navy);
+    line-height:1.14;letter-spacing:-.02em;margin-top:12px;
+    font-variation-settings:"SOFT" 20,"WONK" 1;
+  }
+  .signup p{margin:14px auto 0;max-width:44ch;color:var(--muted);}
+  .form{
+    margin:30px auto 0;max-width:460px;
+    display:flex;gap:10px;flex-wrap:wrap;
+  }
+  .form input{
+    flex:1 1 220px;min-width:0;
+    font-family:var(--body);font-size:15px;
+    padding:14px 18px;border-radius:999px;
+    border:1px solid var(--line);background:var(--white);color:var(--ink);
+  }
+  .form input::placeholder{color:#A29B8D;}
+  .form .btn{flex:0 0 auto;padding:14px 26px;}
+  .role{
+    display:flex;gap:8px;justify-content:center;margin-top:16px;flex-wrap:wrap;
+  }
+  .role label{
+    font-size:13.5px;font-weight:500;color:var(--navy);
+    background:var(--white);border:1px solid var(--line);
+    padding:8px 16px;border-radius:999px;cursor:pointer;
+    transition:background .16s ease,border-color .16s ease;
+  }
+  .role input{position:absolute;opacity:0;pointer-events:none;}
+  .role input:checked + span{}
+  .role label:has(input:checked){background:var(--navy);color:var(--white);border-color:var(--navy);}
+  .role label:has(input:focus-visible){outline:2px solid var(--gold);outline-offset:2px;}
+  .msg{margin-top:18px;font-size:14.5px;min-height:1.4em;}
+  .msg.ok{color:#3E6B4A;}
+  .msg.err{color:#9A3B2E;}
+
+  /* ---------- FOOTER ---------- */
+  footer{padding:44px 0 56px;border-top:1px solid var(--line);}
+  .foot{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:center;}
+  .foot p{font-size:13.5px;color:var(--muted);}
+  .foot nav{display:flex;gap:20px;}
+  .foot nav a{font-size:13.5px;color:var(--muted);text-decoration:none;}
+  .foot nav a:hover{color:var(--navy);}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease;}
+  .reveal.in{opacity:1;transform:none;}
+
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;}
+    .reveal{opacity:1;transform:none;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-in">
+    <a href="#top" class="mark">sevora</a>
+    <div class="nav-links">
+      <a href="#how" class="hide-sm">How it works</a>
+      <a href="#providers" class="hide-sm">For providers</a>
+      <a href="#waitlist" class="btn btn-solid">Join the waitlist</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <div class="wrap hero">
+    <p class="eyebrow reveal">Philadelphia</p>
+    <h1 class="reveal">Booking a barber shouldn't take <em>six DMs.</em></h1>
+    <p class="lede reveal">Sevora shows you who's actually open, what it costs, and books it in seconds — barbers, stylists, photographers, nail artists and trainers across the city.</p>
+
+    <div class="hero-cta reveal">
+      <a href="#waitlist" class="btn btn-solid">Join the waitlist</a>
+      <a href="#providers" class="btn btn-ghost">I'm a provider</a>
+    </div>
+    <p class="note reveal" style="margin-top:14px;">Coming to iPhone. Free to join.</p>
+
+    <!-- SIGNATURE -->
+    <div class="concierge-shell reveal">
+      <div class="concierge">
+        <svg class="spark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9L12 2z"/>
+        </svg>
+        <div>
+          <div class="typed" aria-live="polite"><span id="type"></span><span class="caret"></span></div>
+        </div>
+      </div>
+      <div class="chips">
+        <span class="chip">Haircut</span>
+        <span class="chip">Braids</span>
+        <span class="chip">Nails</span>
+        <span class="chip">Photoshoot</span>
+        <span class="chip">Personal training</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap"><div class="divider"></div></div>
+
+  <!-- HOW IT WORKS -->
+  <section id="how">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">For customers</p>
+        <h2>Three taps from scrolling to sitting in the chair.</h2>
+      </div>
+
+      <div class="steps">
+        <div class="step reveal">
+          <p class="num">One</p>
+          <h3>Say what you need</h3>
+          <p>Type it how you'd say it out loud. Sevora reads it and finds who's free.</p>
+        </div>
+        <div class="step reveal">
+          <p class="num">Two</p>
+          <h3>Pick your slot</h3>
+          <p>Real availability, real prices. No waiting on a reply to find out they're booked.</p>
+        </div>
+        <div class="step reveal">
+          <p class="num">Three</p>
+          <h3>Pay and go</h3>
+          <p>Card on file, confirmed instantly. Message your provider right in the app.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROVIDERS -->
+  <section id="providers">
+    <div class="wrap">
+      <div class="band reveal">
+        <p class="eyebrow">For providers</p>
+        <h2>Keep your chair full. Keep more of what you earn.</h2>
+        <p>Set your hours, block off vacation, and get paid out automatically. Your clients book themselves — you just show up and work.</p>
+
+        <div class="tiers">
+          <div class="tier reveal">
+            <p class="name">Starter</p>
+            <p class="price">Free</p>
+            <ul>
+              <li>5 bookings a month</li>
+              <li>No commission taken</li>
+              <li>Profile, gallery and messaging</li>
+            </ul>
+          </div>
+          <div class="tier mid reveal">
+            <p class="name">Pro</p>
+            <p class="price">$19<span> / month</span></p>
+            <ul>
+              <li>Unlimited bookings</li>
+              <li>First $1,000 each month commission-free</li>
+              <li>2% after that</li>
+              <li>Automatic payouts</li>
+            </ul>
+          </div>
+          <div class="tier reveal">
+            <p class="name">Business</p>
+            <p class="price">$39<span> / month</span></p>
+            <ul>
+              <li>Everything in Pro</li>
+              <li>First $2,000 each month commission-free</li>
+              <li>1.5% after that</li>
+              <li>Priority placement in search</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BILINGUAL -->
+  <section>
+    <div class="wrap bilingual">
+      <div class="reveal">
+        <p class="eyebrow">English &amp; Español</p>
+        <h2 style="font-family:var(--display);font-weight:400;font-size:clamp(28px,4.4vw,42px);line-height:1.14;letter-spacing:-.02em;color:var(--navy);margin-top:12px;">Built for how Philly actually talks.</h2>
+        <p style="margin-top:14px;color:var(--muted);font-size:16.5px;">Search, book and message in either language. Your provider reads it in theirs.</p>
+      </div>
+      <div class="lang-card reveal">
+        <div class="lang-row">
+          <span class="lang-tag">EN</span>
+          <p>"I need a fade before Friday night"</p>
+        </div>
+        <div class="lang-row">
+          <span class="lang-tag">ES</span>
+          <p>"Necesito un corte antes del viernes"</p>
+        </div>
+        <div class="lang-row">
+          <span class="lang-tag">EN</span>
+          <p>"Someone to do my nails this weekend"</p>
+        </div>
+        <div class="lang-row">
+          <span class="lang-tag">ES</span>
+          <p>"¿Hay alguien libre para uñas el sábado?"</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WAITLIST -->
+  <section id="waitlist">
+    <div class="wrap">
+      <div class="signup reveal">
+        <p class="eyebrow">Early access</p>
+        <h2>Be first in the chair.</h2>
+        <p>Drop your email and we'll send your invite the day Sevora opens in Philadelphia.</p>
+
+        <form class="form" id="waitlist-form" novalidate>
+          <input type="email" id="email" name="email" placeholder="you@email.com" autocomplete="email" required aria-label="Email address" />
+          <button type="submit" class="btn btn-solid" id="submit-btn">Join</button>
+        </form>
+
+        <div class="role">
+          <label><input type="radio" name="role" value="customer" checked /><span>I'm booking</span></label>
+          <label><input type="radio" name="role" value="provider" /><span>I'm a provider</span></label>
+        </div>
+
+        <p class="msg" id="msg" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <p>© <span id="yr"></span> Sevora · Philadelphia, PA</p>
+    <nav>
+      <a href="mailto:hello@sevora.me">Contact</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/terms.html">Terms</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   1. CONFIG — fill these in, then the form works.
+   Both values are safe to expose publicly.
+   ============================================================ */
+const SUPABASE_URL  = "https://odtwmutldtecvyiacswy.supabase.co";
+const SUPABASE_ANON = ""; // <-- paste your anon/public key here
+
+/* ---------- typing signature ---------- */
+const LINES = [
+  "I need a fade before Friday night",
+  "Necesito un corte para mañana",
+  "Someone to do my nails this weekend",
+  "A photographer for Saturday morning",
+  "Un entrenador cerca de Fishtown"
+];
+const el = document.getElementById("type");
+const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+if (reduced) {
+  el.textContent = LINES[0];
+} else {
+  let li = 0, ci = 0, deleting = false;
+  (function tick(){
+    const line = LINES[li];
+    el.textContent = deleting ? line.slice(0, --ci) : line.slice(0, ++ci);
+    let wait = deleting ? 28 : 52;
+    if (!deleting && ci === line.length) { deleting = true; wait = 1900; }
+    else if (deleting && ci === 0) { deleting = false; li = (li + 1) % LINES.length; wait = 320; }
+    setTimeout(tick, wait);
+  })();
+}
+
+/* ---------- scroll reveal ---------- */
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+}, { threshold: .12, rootMargin: "0px 0px -40px 0px" });
+document.querySelectorAll(".reveal").forEach(n => io.observe(n));
+
+/* ---------- year ---------- */
+document.getElementById("yr").textContent = new Date().getFullYear();
+
+/* ---------- waitlist ---------- */
+const form = document.getElementById("waitlist-form");
+const msg  = document.getElementById("msg");
+const btn  = document.getElementById("submit-btn");
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const email = document.getElementById("email").value.trim();
+  const role  = document.querySelector('input[name="role"]:checked').value;
+
+  msg.className = "msg";
+  msg.textContent = "";
+
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    msg.className = "msg err";
+    msg.textContent = "That email doesn't look right. Check it and try again.";
+    return;
+  }
+
+  if (!SUPABASE_ANON) {
+    msg.className = "msg err";
+    msg.textContent = "Signups aren't connected yet. Email hello@sevora.me to get on the list.";
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = "Joining…";
+
+  try {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/waitlist`, {
+      method: "POST",
+      headers: {
+        "apikey": SUPABASE_ANON,
+        "Authorization": `Bearer ${SUPABASE_ANON}`,
+        "Content-Type": "application/json",
+        "Prefer": "return=minimal"
+      },
+      body: JSON.stringify({ email, role })
+    });
+
+    if (res.ok) {
+      form.reset();
+      msg.className = "msg ok";
+      msg.textContent = "You're on the list. We'll email you when Sevora opens.";
+    } else if (res.status === 409) {
+      msg.className = "msg ok";
+      msg.textContent = "You're already on the list. We'll be in touch.";
+    } else {
+      throw new Error(await res.text());
+    }
+  } catch (err) {
+    msg.className = "msg err";
+    msg.textContent = "Something went wrong. Try again in a moment.";
+    console.error(err);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Join";
+  }
+});
+</script>
+</body>
+</html>
