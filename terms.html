@@ -1,95 +1,399 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sevora — Terms of Service</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: #121624; line-height: 1.7; padding: 40px 20px; max-width: 720px; margin: 0 auto; }
-        h1 { font-size: 28px; margin-bottom: 8px; }
-        h2 { font-size: 18px; margin-top: 32px; margin-bottom: 8px; }
-        p, li { font-size: 15px; color: #444; margin-bottom: 12px; }
-        ul { padding-left: 20px; }
-        .updated { font-size: 13px; color: #888; margin-bottom: 32px; }
-        a { color: #C9A24C; }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terms of Service — Sevora</title>
+<style>
+  :root {
+    --canvas: #FAF8F4;
+    --navy: #1B2A41;
+    --navy-soft: #3A4C68;
+    --gold: #B8934A;
+    --rule: #E4DED3;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--canvas);
+    color: var(--navy);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 64px 24px 96px; }
+  header { border-bottom: 1px solid var(--rule); padding-bottom: 32px; margin-bottom: 40px; }
+  .brand {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 22px;
+    letter-spacing: 0.02em;
+    color: var(--navy);
+    margin: 0 0 24px;
+  }
+  .brand span { color: var(--gold); }
+  h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 40px;
+    line-height: 1.15;
+    font-weight: 400;
+    margin: 0 0 12px;
+  }
+  .meta { color: var(--navy-soft); font-size: 15px; margin: 0; }
+  h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 24px;
+    font-weight: 400;
+    margin: 48px 0 14px;
+    padding-top: 8px;
+  }
+  h3 { font-size: 16px; font-weight: 600; margin: 28px 0 8px; }
+  p { margin: 0 0 16px; }
+  ul { margin: 0 0 16px; padding-left: 22px; }
+  li { margin-bottom: 8px; }
+  a { color: var(--gold); text-decoration: none; border-bottom: 1px solid rgba(184,147,74,0.35); }
+  a:hover { border-bottom-color: var(--gold); }
+  table { width: 100%; border-collapse: collapse; margin: 0 0 20px; font-size: 15px; }
+  th, td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  th { font-weight: 600; color: var(--navy); }
+  td { color: var(--navy-soft); }
+  .callout {
+    background: #fff;
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--gold);
+    padding: 18px 20px;
+    margin: 0 0 20px;
+    font-size: 16px;
+  }
+  .todo { background: #FFF3C4; color: #7A5A00; padding: 1px 4px; border-radius: 3px; }
+  footer {
+    margin-top: 64px;
+    padding-top: 28px;
+    border-top: 1px solid var(--rule);
+    color: var(--navy-soft);
+    font-size: 14px;
+  }
+  @media (max-width: 600px) {
+    .wrap { padding: 40px 20px 72px; }
+    h1 { font-size: 32px; }
+    body { font-size: 16px; }
+  }
+</style>
 </head>
 <body>
-    <h1>Terms of Service</h1>
-    <p class="updated">Last updated: August 14, 2026</p>
-    <p>By using Sevora, you agree to these terms. If you don't agree, don't use the app.</p>
+<div class="wrap">
 
-    <h2>What Sevora Is</h2>
-    <p>Sevora is a technology platform that connects customers with independent service providers (barbers, stylists, photographers, nail artists, and trainers) in Philadelphia. Sevora is currently operated by Junior Martinez as an individual.</p>
-    <p>Sevora facilitates discovery, booking, and payment. We are not a party to the service agreement between a customer and a provider — that agreement is between the two of them. Providers are independent contractors. They are not employees, agents, franchisees, or partners of Sevora, and Sevora does not direct or control how they perform their services.</p>
+<header>
+  <p class="brand">SEVORA<span>.</span></p>
+  <h1>Terms of Service</h1>
+  <p class="meta">Last updated December 12, 2026</p>
+</header>
 
-    <h2>Eligibility & Accounts</h2>
-    <ul>
-        <li>You must be 18 or older to use Sevora. By creating an account, you're confirming you meet this requirement.</li>
-        <li>You're responsible for keeping your account credentials secure and for all activity under your account.</li>
-        <li>One account per person. Don't share credentials.</li>
-        <li>We can suspend or terminate accounts that violate these terms.</li>
-    </ul>
+<p>These Terms of Service ("Terms") are a legal agreement between you and Sevora. They cover your use of the Sevora app, the website at sevora.me, and every service we offer through them (together, "Sevora" or the "Service"). Our <a href="privacy.html">Privacy Policy</a> explains how we handle your information and is part of these Terms.</p>
 
-    <h2>Bookings & Payments</h2>
-    <ul>
-        <li>All payments are processed by Stripe. Sevora never receives your full card number.</li>
-        <li>Customers are charged at the time of booking.</li>
-        <li>Providers receive payouts via their connected Stripe account.</li>
-        <li>Sevora collects a platform fee (commission) on each transaction, as described under Provider Subscriptions below.</li>
-    </ul>
+<p>Sevora is currently operated by Junior Martinez, an individual. Sevora currently serves the Philadelphia area and plans to expand to more cities and states over time. "Sevora," "we," "us," and "our" mean that operator and any company that later operates Sevora (see Section 28). "You" means anyone who uses Sevora. A "customer" is someone who books a service. A "provider" is a service professional who offers services on Sevora. "User" means a customer or a provider.</p>
 
-    <h2>Cancellation Policy</h2>
-    <ul>
-        <li>Provider cancels: customer receives a full refund.</li>
-        <li>Customer cancels 24+ hours before: full refund.</li>
-        <li>Customer cancels less than 24 hours before: no refund.</li>
-    </ul>
-    <p>This policy applies to every booking made through Sevora regardless of whether it is separately repeated to you at the time of booking.</p>
+<p><strong>By creating an account, booking a service, offering a service, or otherwise using Sevora, you agree to these Terms. If you do not agree, do not use Sevora.</strong></p>
 
-    <h2>Service Disputes & Refunds</h2>
-    <p>The 24-hour cancellation policy above is separate from a complaint about the quality of a service that was actually performed. If you believe a service was not performed as described, contact us at the email below. Sevora may investigate the complaint and, at its sole discretion, issue a full or partial refund or account credit. Sevora is not obligated to issue a refund in any particular case, and this section does not create a guarantee of any outcome.</p>
+<div class="callout">
+  <strong>Key points, in plain words.</strong> This summary is for convenience; the full Terms below are what count.
+  <ul style="margin-top:10px">
+    <li>Sevora is a marketplace. Providers are independent businesses, not our employees. The service agreement is between the customer and the provider.</li>
+    <li>We do not run background checks or check licenses. Use your own judgment before booking or accepting a booking.</li>
+    <li>You must be 18 or older and give your real date of birth.</li>
+    <li>Location, calendar, and promotional notifications are optional. You can turn them off at any time.</li>
+    <li>Customers pay when they book. Cancel 24 hours or more before for a full refund; later cancellations and no-shows are not refunded. If the provider cancels, you get a full refund.</li>
+    <li>Providers pay Sevora's plan fees and commission out of their payouts, as shown in the app.</li>
+    <li>Sevora is provided "as is," and our liability is limited (Sections 17 to 22).</li>
+    <li><strong>Most disputes with us must be settled by individual arbitration, not in court, and you give up the right to a class action or jury trial. You can opt out within 30 days (Section 24).</strong></li>
+  </ul>
+</div>
 
-    <h2>Provider Subscriptions</h2>
-    <ul>
-        <li>Providers choose a plan: Starter (free), Pro ($19/mo), or Business ($39/mo).</li>
-        <li>Subscription fees and commission are deducted from provider payouts, not billed separately.</li>
-        <li>Plans can be changed anytime from Account settings.</li>
-    </ul>
+<h2>1. What Sevora is, and what it is not</h2>
 
-    <h2>Conduct</h2>
-    <ul>
-        <li>Be respectful in all messages and interactions.</li>
-        <li>No harassment, discrimination, or abusive behavior.</li>
-        <li>No fraudulent bookings or fake reviews.</li>
-        <li>Providers must deliver the services they advertise.</li>
-    </ul>
-    <p>We may remove content, suspend accounts, or ban users who violate this section, using the reporting and blocking tools available in the app.</p>
+<p>Sevora is an online marketplace that helps customers find, book, pay for, and message independent providers, such as barbers, stylists, photographers, nail artists, and personal trainers. Sevora provides the technology only.</p>
 
-    <h2>Content You Submit</h2>
-    <p>You retain ownership of the photos, listings, messages, and reviews you submit. By uploading a photo to your profile or provider gallery, you grant Sevora a license to display that photo within the Sevora app. Sevora does not use provider gallery photos for external marketing, advertising, or promotion without your separate consent.</p>
-    <p>By submitting a review, you grant Sevora a license to display it within the app. Sevora may remove a review that violates these terms — for example, if it is fake, abusive, discriminatory, or discloses another person's private information — but will not remove a review solely because it reflects a negative rating.</p>
+<ul>
+  <li><strong>We are not a party to your appointment.</strong> When a customer books a provider, the agreement for that service is directly between the customer and the provider. Sevora is not a party to it, does not provide the service, and is not responsible for how it is performed.</li>
+  <li><strong>Providers are independent.</strong> Providers are independent businesses or contractors. They are not employees, agents, partners, joint venturers, or franchisees of Sevora. Sevora does not direct or control how, when, or where providers perform their services, what tools or products they use, or (except as these Terms require) what they charge.</li>
+  <li><strong>We do not screen users.</strong> Sevora does not run criminal background checks on customers or providers, and does not check providers' licenses, certifications, insurance, skills, or claims. Stripe may verify the identity of providers who receive payouts, but that is not a background check, and we do not guarantee it. You are responsible for deciding whether a provider or customer is right for you.</li>
+  <li><strong>We do not endorse anyone.</strong> Profiles, listings, photos, prices, and reviews are created by users. Search ranking, placement, and badges are not endorsements or guarantees.</li>
+</ul>
 
-    <h2>Limitation of Liability</h2>
-    <p>Sevora is provided "as is" without warranties of any kind, express or implied. Sevora does not guarantee the quality, safety, timeliness, or legality of any service booked through the app, and is not responsible for the acts or omissions of any provider or customer.</p>
-    <p>To the maximum extent permitted by law, Sevora and its operator will not be liable for any indirect, incidental, special, consequential, or punitive damages, or for any loss of profits or data, arising from your use of the app. To the maximum extent permitted by law, Sevora's total liability to you for any claim arising from these terms or your use of the app is limited to the greater of (a) the total platform fees you paid to Sevora in the 12 months before the claim, or (b) $100.</p>
-    <p>Nothing in this section limits liability that cannot be limited under applicable law.</p>
+<h2>2. Eligibility and accounts</h2>
 
-    <h2>Indemnification</h2>
-    <p>You agree to indemnify and hold Sevora and its operator harmless from any claim or demand, including reasonable attorneys' fees, arising from your use of the app, your violation of these terms, or your violation of any right of another person.</p>
+<ul>
+  <li>You must be at least 18 years old to create an account or use Sevora. You must give your true date of birth at sign-up. We may close any account if we learn the user is under 18 or gave false information.</li>
+  <li>Some services may have their own age rules under the law or a provider's policy. Providers may ask customers to show ID at the appointment.</li>
+  <li>Sevora is available only in the United States. You may not use Sevora if you are located in a country under a U.S. government embargo or listed by the U.S. government as supporting terrorism, or if you are on any U.S. government list of prohibited or restricted parties.</li>
+  <li>You must give accurate, current, and complete information, and keep it up to date.</li>
+  <li>You may have only one account, unless we allow otherwise. Your account is personal to you; you may not sell, transfer, or share it.</li>
+  <li>You are responsible for keeping your password secure and for all activity under your account. Tell us right away at <a href="mailto:support@sevora.me">support@sevora.me</a> if you think your account has been used without your permission.</li>
+  <li>You may not create an account if we have previously banned you, or use Sevora on behalf of someone who has been banned.</li>
+</ul>
 
-    <h2>Dispute Resolution & Governing Law</h2>
-    <p>These terms are governed by the laws of the Commonwealth of Pennsylvania, without regard to conflict-of-law principles. Any dispute arising from these terms or your use of Sevora will be brought exclusively in the state or federal courts located in Philadelphia, Pennsylvania, and you consent to the jurisdiction of those courts.</p>
+<h2>3. Bookings</h2>
 
-    <h2>Changes</h2>
-    <p>We may update these terms as Sevora changes. When we do, we will revise the "Last updated" date above. Continued use of the app after a change means you accept the updated terms.</p>
+<ul>
+  <li>Providers set their own services, prices, availability, and descriptions, and are responsible for keeping them accurate.</li>
+  <li>When you book, you are making a binding commitment to pay for the service and to follow the cancellation policy in Section 5.</li>
+  <li>Customers agree to arrive on time, to give the provider accurate information the service needs (for example, allergies or sensitivities), and to treat the provider and their workplace with respect.</li>
+  <li>Providers agree to show up, perform the service as described in their listing, and honor bookings they accept.</li>
+  <li><strong>Booking for a minor.</strong> A parent or legal guardian may book a service for their child under 18, if the provider offers it. The parent or guardian agrees to these Terms for the child, must be present at the appointment unless the provider agrees otherwise and the law allows, and is responsible for the child. Providers may decline to serve minors.</li>
+  <li><strong>Services at your address.</strong> If a provider comes to you, you agree to give an accurate address, to be there, and to provide a safe place for the service. Providers may refuse or end a service if they feel unsafe.</li>
+  <li><strong>Booking notes.</strong> Tell your provider about allergies, sensitivities, and health conditions that matter for the service. Share only what the provider needs.</li>
+  <li>Sevora may decline, cancel, or hold a booking if we suspect fraud, a safety issue, or a violation of these Terms.</li>
+</ul>
 
-    <h2>General</h2>
-    <p>If any provision of these terms is found unenforceable, the remaining provisions stay in effect. These terms, together with the Privacy Policy, are the entire agreement between you and Sevora regarding your use of the app.</p>
+<h2>4. Payments</h2>
 
-    <h2>Contact</h2>
-    <p>Questions? Email <a href="mailto:support@sevora.me">support@sevora.me</a>.</p>
-    <p>Sevora · Philadelphia, PA</p>
+<ul>
+  <li><strong>Stripe.</strong> All payments on Sevora are processed by our payment processor, Stripe, Inc. Sevora never receives your full card number. Stripe's own terms and privacy policy also apply to payments.</li>
+  <li><strong>When you're charged.</strong> Customers are charged the full price shown at the time of booking, in U.S. dollars.</li>
+  <li><strong>Customer fees.</strong> Sevora does not currently charge customers a separate booking fee. If we add one, we will show it to you before you pay.</li>
+  <li><strong>Sevora as payment collector.</strong> Each provider appoints Sevora as its limited agent for the sole purpose of accepting payments from customers through Stripe. When you pay through Sevora, your payment counts as payment to the provider, and the provider cannot ask you to pay again for the same booking.</li>
+  <li><strong>Taxes.</strong> Prices are set by providers. Providers are responsible for any taxes that apply to their services.</li>
+  <li><strong>Payment problems.</strong> If a payment fails or is reversed, we may cancel the booking. If you believe you were charged in error, please contact us at <a href="mailto:support@sevora.me">support@sevora.me</a> before filing a dispute with your bank, so we can try to fix it quickly. Filing a dispute for a service you received, or one you cancelled late, is a violation of these Terms.</li>
+  <li><strong>Promotions and credits.</strong> Promo codes, credits, referral rewards, and free months are given at our discretion, have no cash value, cannot be sold or transferred, may have their own rules and expiration dates, and may be changed or ended at any time. We may cancel any promotion or reward we believe was obtained by fraud, abuse, or by breaking its rules.</li>
+  <li><strong>Pay through Sevora.</strong> Users may not arrange payment outside Sevora for a booking made through Sevora, or use Sevora's search or messaging to find each other and then move bookings off Sevora to avoid fees. Payments made outside Sevora are not covered by our cancellation, refund, or support policies.</li>
+</ul>
+
+<h2>5. Cancellations, no-shows, and refunds</h2>
+
+<p>This policy applies to every booking made through Sevora, whether or not it is shown again at the time of booking.</p>
+
+<ul>
+  <li><strong>Provider cancels</strong> (at any time): the customer gets a full refund.</li>
+  <li><strong>Customer cancels 24 hours or more before the appointment</strong>: full refund.</li>
+  <li><strong>Customer cancels less than 24 hours before the appointment</strong>: no refund.</li>
+  <li><strong>Customer no-show</strong> (does not arrive, or arrives too late for the service to be performed): treated as a late cancellation, with no refund.</li>
+  <li><strong>Provider no-show</strong>: the customer gets a full refund. Report it to us within 7 days.</li>
+</ul>
+
+<p><strong>Problems with a service.</strong> A complaint about the quality of a service that was performed is separate from the cancellation policy. Try to work it out with the provider first. If you cannot, contact us at <a href="mailto:support@sevora.me">support@sevora.me</a> within 7 days of the appointment with a description and any photos. We may look into it and, at our sole discretion, issue a full or partial refund or a credit. We are not required to issue a refund in any particular case, and nothing here is a guarantee of any outcome.</p>
+
+<p>Refunds go back to the original payment method. Your bank may take several business days to show the refund.</p>
+
+<h2>6. Terms for providers</h2>
+
+<h3>Plans and fees</h3>
+<ul>
+  <li>Providers choose a plan in the app. Each plan's monthly fee, booking limit, and commission are shown in the app and on sevora.me at the time you choose it. Today they are: <strong>Starter</strong> (free, up to 5 bookings a month, no commission); <strong>Pro</strong> ($19 a month, unlimited bookings, no commission on the first $1,000 of bookings each month and 2% after that); and <strong>Business</strong> ($39 a month, everything in Pro, no commission on the first $2,000 each month and 1.5% after that, and priority placement in search).</li>
+  <li>Sevora's fees are taken out of your payouts, not billed separately. Your monthly plan fee is taken from your first paid booking in each calendar month. If you have no paid bookings in a month, no plan fee is taken that month. Commission is taken from each booking it applies to.</li>
+  <li>Promotional offers (such as free months) apply only as described when offered and have no cash value.</li>
+  <li>You can change plans in the app. Changes apply from the next booking or the next month, as shown in the app.</li>
+  <li>We may change our fees or plans. We will give you at least 30 days' notice in the app or by email before a fee increase applies to you. If you do not agree, you can change plans or stop using Sevora before the change takes effect.</li>
+  <li>Sevora's fees are not refundable, except where we choose otherwise or the law requires it.</li>
+</ul>
+
+<h3>Payouts and Stripe</h3>
+<ul>
+  <li>To receive payments, you must set up and keep a payout account with Stripe. Stripe's payment services for providers are governed by the Stripe Connected Account Agreement, which includes the Stripe Services Agreement. By offering services on Sevora, you agree to those Stripe agreements, as Stripe may update them.</li>
+  <li>You agree to give Sevora and Stripe accurate and complete information about you and your business, and you allow Sevora to share that information and your transaction information with Stripe so it can provide its services.</li>
+  <li>Payouts are made by Stripe to your bank on Stripe's schedule. We may delay or hold a payout if we reasonably suspect fraud, a dispute, a violation of these Terms, or a legal problem.</li>
+  <li><strong>Refunds and chargebacks.</strong> When a booking is refunded under these Terms, or a customer's bank reverses a payment (a chargeback), the refunded or reversed amount comes back out of the provider's earnings. You authorize Sevora and Stripe to recover these amounts, plus any related Stripe dispute fees, by reversing the transfer to your Stripe account, deducting them from future payouts, or charging your Stripe account balance. If the refund is because of the provider's cancellation or no-show, Sevora may keep its fee.</li>
+  <li>Stripe may send you tax forms (such as Form 1099-K) based on your payments. You are responsible for your own taxes.</li>
+</ul>
+
+<h3>Your responsibilities as a provider</h3>
+<ul>
+  <li>You hold, and will keep, every license, certification, permit, and registration the law requires for your services (for example, a state barber or cosmetology license), and you follow all laws that apply to your business, including health, safety, sanitation, tax, and consumer protection laws.</li>
+  <li>You are responsible for having insurance appropriate for your services. Sevora does not provide insurance for you or your customers.</li>
+  <li>Your listings, prices, photos, and business location are accurate and kept up to date. If you work from home or travel to customers, you may list only your service area and share your exact address with customers after they book.</li>
+  <li>Your gallery shows only your own work or work you have the right to show. <strong>Before you post a photo or video that shows a customer, you must get that customer's permission</strong>, and you must remove it if they ask.</li>
+  <li>You keep your availability accurate. If you sync a calendar, you are still responsible for double bookings and for honoring bookings customers make in open slots.</li>
+  <li>You may message customers through Sevora about their bookings. You may send them promotional messages, emails, or texts only if they have agreed to receive them, and you must follow all marketing and anti-spam laws (such as the CAN-SPAM Act and the Telephone Consumer Protection Act) and honor opt-out requests.</li>
+  <li>You perform services safely and professionally, and you are solely responsible for the services you provide and for anyone who works with you.</li>
+  <li>You will not refuse service, set different terms, or treat customers differently because of race, color, religion, national origin, sex, gender identity, sexual orientation, disability, age, or any other characteristic protected by law.</li>
+  <li>You use customers' information only to provide the booked service, and you do not add customers to marketing lists without their permission.</li>
+  <li>Sevora's cancellation and refund policy in Section 5 applies to all bookings made through Sevora. You may not charge customers extra cancellation, no-show, or deposit fees outside Sevora for those bookings.</li>
+</ul>
+
+<h2>7. Community rules</h2>
+
+<p>Sevora has <strong>zero tolerance for objectionable content and abusive users</strong>. You agree not to, and not to help anyone else to:</p>
+<ul>
+  <li>harass, threaten, bully, stalk, or intimidate anyone, or use hateful or discriminatory language;</li>
+  <li>post or send content that is sexually explicit, violent, hateful, defamatory, or illegal, or that shows or endangers minors in any inappropriate way;</li>
+  <li>offer, request, or arrange sexual services, or any illegal service or product;</li>
+  <li>make fake, fraudulent, or test bookings, or post fake reviews, or offer or accept anything of value in exchange for a review;</li>
+  <li>impersonate anyone, or misrepresent your identity, qualifications, or work;</li>
+  <li>share other people's private information without their permission, or use anyone's address, location, or contact details for anything other than the booking they relate to;</li>
+  <li>send spam, chain messages, or unrelated advertising;</li>
+  <li>use Sevora to collect information about users, or scrape, crawl, or copy any part of Sevora by automated means;</li>
+  <li>upload viruses or harmful code, interfere with or overload Sevora, or try to get into any account, system, or data you are not allowed to;</li>
+  <li>copy, change, reverse engineer, or make derivative works of the app, except where the law allows it;</li>
+  <li>get around any block, ban, limit, or security feature; or</li>
+  <li>use Sevora in any way that breaks the law or these Terms.</li>
+</ul>
+
+<h2>8. Reporting, blocking, and moderation</h2>
+
+<p>Every conversation lets you report a user or message and block the other person. We review reports and aim to act on objectionable content within 24 hours, which can include removing the content and banning the user who posted it. We may, but are not required to, review, screen, edit, or remove any content, and we may act on reports at our discretion. If you are ever in immediate danger, call 911 first.</p>
+
+<h2>9. Content you submit</h2>
+
+<ul>
+  <li>You own the photos, listings, messages, reviews, and other content you submit ("your content"). You are responsible for your content and promise you have the rights needed to post it.</li>
+  <li>You give Sevora a worldwide, non-exclusive, royalty-free license to host, store, copy, display, adapt (for example, resize or crop), and distribute your content, as needed to operate, provide, secure, and improve Sevora. This license ends when you delete the content or your account, except for content others have already received (such as messages you sent), backups kept for a limited time, and content we must keep for legal reasons.</li>
+  <li>We will not use provider gallery photos for outside marketing, advertising, or promotion without your separate permission.</li>
+  <li>If you send us ideas or feedback, we may use them without any obligation to you.</li>
+</ul>
+
+<h2>10. Reviews</h2>
+
+<p>Reviews must be honest and based on a real booking. Sevora may remove a review that violates these Terms (for example, if it is fake, abusive, discriminatory, off-topic, or shares someone's private information), but we will not remove a review just because it is negative. Providers may not offer discounts, refunds, or anything else in exchange for a review or for changing or removing one.</p>
+
+<h2>11. Search, maps, location, calendar, and automated features</h2>
+
+<p>Sevora uses automated tools, including an artificial intelligence service, to understand plain-language searches and rank results. These tools can make mistakes. Always check the provider, service, date, time, and price on the booking screen before you pay; the booking screen is what counts. If Sevora offers message translation, translations may be inaccurate, and you are responsible for what you agree to in any message.</p>
+
+<p><strong>Location and maps.</strong> Location access is optional. If you allow it, Sevora uses your device's location to show providers near you, as described in our Privacy Policy. Distances, maps, and travel times are estimates and may be wrong. Sevora is not responsible for directions, travel, parking, or how you get to an appointment. Check the provider's address before you go.</p>
+
+<p><strong>Calendar.</strong> You can choose to add appointments to your calendar, and providers can choose to connect a calendar. These features are optional and depend on your device and calendar service. Sync can be delayed or fail. The booking in the Sevora app is the official record of your appointment.</p>
+
+<h2>12. Messages, notifications, and marketing</h2>
+
+<ul>
+  <li><strong>Service messages.</strong> By creating an account, you agree that we may send you messages needed to run the service, such as booking confirmations, reminders, receipts, payout notices, security alerts, and changes to these Terms, by email, push notification, or in the app. You can turn off push notifications in iOS Settings, but you may miss reminders if you do.</li>
+  <li><strong>Marketing.</strong> We may send you news, tips, and offers about Sevora by email or inside the app, and by push notification if you allow notifications and have not turned promotional notifications off. You can unsubscribe from marketing emails using the link in the email, and turn off promotional notifications in the app. Opting out of marketing does not stop service messages.</li>
+  <li><strong>In-app chat.</strong> Customers and providers can chat inside the app about bookings. Use chat respectfully and only for Sevora bookings; the community rules in Section 7 apply, and we may review chats as described in our Privacy Policy, for example when a chat is reported.</li>
+  <li><strong>Text messages.</strong> Sevora does not currently send text messages to phones. If we offer them in the future and you give us your mobile number and agree to receive texts, you agree that Sevora may send you automated texts about your account and bookings, such as appointment reminders, booking changes, new-message alerts, and sign-in codes. Agreeing to texts is never a condition of using Sevora or buying any service. Message frequency varies, and message and data rates may apply. Reply STOP to stop texts and HELP for help. Mobile carriers are not liable for delayed or undelivered messages. We will send marketing texts only with your separate, express written consent.</li>
+  <li><strong>Your phone number.</strong> If you give us a phone number, you confirm it is yours, and you agree to update it or remove it if you change or give up that number.</li>
+</ul>
+
+<h2>13. Sevora's rights and your license to use the app</h2>
+
+<p>Sevora, including its software, design, text, logos, and the "Sevora" name, belongs to Sevora and its licensors and is protected by law. Subject to these Terms, we give you a personal, limited, non-exclusive, non-transferable, revocable license to download and use the Sevora app on Apple devices you own or control, for your own use of the Service. We reserve all rights not expressly granted.</p>
+
+<h2>14. Third-party services</h2>
+
+<p>Sevora relies on services run by other companies, such as Stripe, Apple, and Supabase, and may link to outside websites. Their own terms apply to your use of them, and you agree to follow those terms, including your wireless carrier's terms when using mobile data. We are not responsible for third-party services, and their failures are not our failures.</p>
+
+<h2>15. Apple App Store terms</h2>
+
+<p>If you downloaded the Sevora app from Apple's App Store, these additional terms apply:</p>
+<ul>
+  <li>These Terms are between you and Sevora only, not Apple. Sevora, not Apple, is solely responsible for the app and its content.</li>
+  <li>Your license to use the app is limited to use on Apple-branded devices you own or control, as allowed by the App Store's Usage Rules, which also apply.</li>
+  <li>Apple has no obligation to provide any maintenance or support for the app.</li>
+  <li>If the app fails to meet any warranty that applies by law, you may notify Apple, and Apple will refund the purchase price of the app (if any) to you. To the maximum extent the law allows, Apple has no other warranty obligation for the app.</li>
+  <li>Sevora, not Apple, is responsible for handling any claims by you or anyone else about the app, including product liability claims, claims that the app fails to meet legal or regulatory requirements, and claims under consumer protection, privacy, or similar laws.</li>
+  <li>Sevora, not Apple, is responsible for investigating, defending, settling, and discharging any claim that the app or your use of it infringes someone else's intellectual property rights.</li>
+  <li>You confirm that you are not located in a country under a U.S. government embargo or designated as a "terrorist supporting" country, and are not on any U.S. government list of prohibited or restricted parties.</li>
+  <li>Questions, complaints, or claims about the app go to Sevora at the contact details in Section 29.</li>
+  <li>Apple and its subsidiaries are third-party beneficiaries of these Terms, and once you accept these Terms, Apple has the right to enforce them against you.</li>
+</ul>
+
+<h2>16. Suspension, termination, and account deletion</h2>
+
+<ul>
+  <li>You can stop using Sevora and delete your account at any time from inside the app (<strong>Account</strong>, then <strong>Delete Account</strong>).</li>
+  <li>We may warn you, limit features, remove content, hold payouts, suspend, or permanently close your account, at any time and without notice, if we believe you have broken these Terms or the law, created risk or legal exposure for Sevora or others, or acted in a way that harms our users or our business. Where reasonable, we will tell you why.</li>
+  <li>We may change, pause, or stop offering any part of Sevora, or Sevora as a whole, at any time. We will try to give reasonable notice of major changes.</li>
+  <li>If your account is closed, upcoming bookings may be cancelled and refunded under Section 5, and amounts owed by or to you will still be settled.</li>
+  <li>Sections of these Terms that by their nature should continue after your account ends will continue, including Sections 4 to 6 (for amounts owed), 9, 13, and 17 to 29.</li>
+</ul>
+
+<h2>17. Disclaimers</h2>
+
+<p>SEVORA IS PROVIDED "AS IS" AND "AS AVAILABLE," WITHOUT WARRANTIES OF ANY KIND, WHETHER EXPRESS, IMPLIED, OR STATUTORY. TO THE MAXIMUM EXTENT ALLOWED BY LAW, WE DISCLAIM ALL WARRANTIES, INCLUDING IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE, NON-INFRINGEMENT, AND ANY WARRANTIES ARISING FROM COURSE OF DEALING OR USAGE OF TRADE.</p>
+
+<p>WE DO NOT PROMISE THAT SEVORA WILL BE UNINTERRUPTED, SECURE, OR ERROR-FREE, THAT AVAILABILITY OR PRICES SHOWN WILL BE ACCURATE, OR THAT ANY CONTENT IS ACCURATE OR RELIABLE. WE DO NOT GUARANTEE THE QUALITY, SAFETY, TIMING, LEGALITY, OR RESULTS OF ANY SERVICE BOOKED THROUGH SEVORA, OR THE CONDUCT, IDENTITY, QUALIFICATIONS, OR LICENSING OF ANY USER. WE ARE NOT RESPONSIBLE FOR THE ACTS OR OMISSIONS OF ANY PROVIDER OR CUSTOMER.</p>
+
+<h2>18. Your safety and assumption of risk</h2>
+
+<p>Some services booked through Sevora involve physical contact, tools, chemicals, dyes, heat, exercise, or meeting in person at a home or business. These activities carry risks, including allergic reactions, cuts, burns, hair or skin damage, injury, and property damage. You understand these risks, and you choose to book or provide services at your own risk. Tell your provider about allergies, sensitivities, and health conditions that matter for the service, and talk to a doctor before starting any exercise program. Take sensible safety precautions when meeting anyone in person.</p>
+
+<h2>19. Release</h2>
+
+<p>Sevora is not responsible for disputes between users. To the maximum extent allowed by law, you release Sevora and its operator, owners, employees, contractors, and agents from all claims, demands, and damages of every kind, known and unknown, arising out of or connected with disputes between you and another user, or with any service booked, provided, or received through Sevora. If you are a California resident, you waive California Civil Code Section 1542, which says: "A general release does not extend to claims that the creditor or releasing party does not know or suspect to exist in his or her favor at the time of executing the release and that, if known by him or her, would have materially affected his or her settlement with the debtor or released party." This release does not cover claims that cannot be released by law.</p>
+
+<h2>20. Limitation of liability</h2>
+
+<p>TO THE MAXIMUM EXTENT ALLOWED BY LAW, SEVORA AND ITS OPERATOR, OWNERS, EMPLOYEES, CONTRACTORS, AND AGENTS WILL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, EXEMPLARY, OR PUNITIVE DAMAGES, OR FOR ANY LOSS OF PROFITS, REVENUE, BUSINESS, GOODWILL, OR DATA, OR FOR PERSONAL INJURY, EMOTIONAL DISTRESS, OR PROPERTY DAMAGE, ARISING OUT OF OR RELATED TO THESE TERMS, SEVORA, ANY SERVICE BOOKED THROUGH SEVORA, OR YOUR INTERACTIONS WITH OTHER USERS, EVEN IF WE HAVE BEEN TOLD THEY ARE POSSIBLE.</p>
+
+<p>TO THE MAXIMUM EXTENT ALLOWED BY LAW, OUR TOTAL LIABILITY TO YOU FOR ALL CLAIMS ARISING OUT OF OR RELATED TO THESE TERMS OR SEVORA IS LIMITED TO THE GREATER OF (A) THE FEES YOU PAID TO SEVORA IN THE 12 MONTHS BEFORE THE EVENT THAT GAVE RISE TO THE CLAIM, OR (B) ONE HUNDRED U.S. DOLLARS ($100). AMOUNTS CUSTOMERS PAY FOR PROVIDERS' SERVICES ARE NOT FEES PAID TO SEVORA.</p>
+
+<p><strong>New Jersey residents:</strong> the disclaimers, assumption of risk, release, limitation of liability, and indemnification in Sections 17 to 21 apply only to the extent New Jersey law allows, and nothing in these Terms limits any right you have under New Jersey law that cannot be waived.</p>
+
+<p>These limits apply to every legal theory, whether contract, tort (including negligence), strict liability, or otherwise, and even if a remedy fails of its essential purpose. They are a basic part of the agreement between you and us. Some states do not allow certain limits, so some of these may not apply to you. Nothing in these Terms limits liability that cannot be limited by law.</p>
+
+<h2>21. Indemnification</h2>
+
+<p>To the maximum extent allowed by law, you agree to defend, indemnify, and hold harmless Sevora and its operator, owners, employees, contractors, and agents from and against all claims, demands, losses, damages, fines, penalties, costs, and expenses, including reasonable attorneys' fees, arising out of or related to: (a) your use of Sevora; (b) your content; (c) your breach of these Terms or of any law; (d) your violation of anyone else's rights; (e) your interactions with other users; and (f) if you are a provider, the services you provide, your taxes, and your licenses and insurance. We may take over the defense of any claim at our own cost, and you will cooperate with us.</p>
+
+<h2>22. Time limit for claims</h2>
+
+<p>To the extent allowed by law, any claim you have against Sevora must be brought within one year after it arises, or it is permanently barred.</p>
+
+<h2>23. Informal dispute resolution</h2>
+
+<p>Most problems can be fixed quickly. Before starting any arbitration or court case against us, you agree to first email <a href="mailto:support@sevora.me">support@sevora.me</a> with your name, the email on your account, a description of the problem, and what you want. We will do the same before bringing a claim against you, using the email on your account. Both sides agree to try in good faith to resolve the dispute for at least 60 days after the notice is received. This step is required before arbitration can begin, and any deadlines are paused during those 60 days.</p>
+
+<h2>24. Binding arbitration and class action waiver</h2>
+
+<p><strong>PLEASE READ THIS SECTION CAREFULLY. IT AFFECTS YOUR LEGAL RIGHTS, INCLUDING YOUR RIGHT TO FILE A LAWSUIT IN COURT.</strong></p>
+
+<p><strong>Agreement to arbitrate.</strong> Except as stated below, you and Sevora agree that any dispute, claim, or controversy arising out of or relating to these Terms, Sevora, or any booking or payment through Sevora (a "Dispute"), including questions about whether this section applies, will be resolved by final and binding individual arbitration, and not in court. This section is governed by the Federal Arbitration Act.</p>
+
+<p><strong>Exceptions.</strong> Either side may (a) bring an individual claim in small claims court if it qualifies and stays there; and (b) ask a court for an order to stop infringement or misuse of intellectual property, or unauthorized access to Sevora.</p>
+
+<p><strong>How arbitration works.</strong> The arbitration will be run by the American Arbitration Association ("AAA") under its Consumer Arbitration Rules then in effect, before one arbitrator. Payment of filing, administration, and arbitrator fees will follow the AAA's rules. The arbitration will take place in Passaic County, New Jersey, or by phone or video if both sides agree, or in the county where you live if you ask for it. The arbitrator may award the same individual relief a court could, but only to you individually and only to the extent needed for your individual claim.</p>
+
+<p><strong>No class actions.</strong> YOU AND SEVORA AGREE THAT EACH MAY BRING CLAIMS AGAINST THE OTHER ONLY IN AN INDIVIDUAL CAPACITY, AND NOT AS A PLAINTIFF OR CLASS MEMBER IN ANY CLASS, COLLECTIVE, CONSOLIDATED, OR REPRESENTATIVE PROCEEDING. The arbitrator may not combine more than one person's claims. If a court decides this class action waiver cannot be enforced for a particular claim, then that claim (and only that claim) will be heard in court, after any individual claims are arbitrated.</p>
+
+<p><strong>No jury trial.</strong> YOU AND SEVORA EACH GIVE UP THE RIGHT TO A JURY TRIAL for any Dispute that goes to court.</p>
+
+<p><strong>Many similar claims.</strong> If 25 or more similar arbitration demands are filed against Sevora by or with the help of the same law firm or group, the demands will be handled in batches of up to 25, with one arbitrator per batch, and the remaining demands will wait until earlier batches are decided. Deadlines are paused while demands wait. Both sides agree to cooperate in good faith to carry this out.</p>
+
+<p><strong>Your right to opt out.</strong> You can opt out of this arbitration agreement by emailing <a href="mailto:support@sevora.me">support@sevora.me</a> within 30 days after you first accept these Terms, with the subject "Arbitration Opt-Out" and your name and the email on your account. If you opt out, Disputes will be decided in court as described in Section 25, and neither you nor we will be bound by this section. Opting out does not affect any other part of these Terms.</p>
+
+<p><strong>Changes to this section.</strong> If we make a material change to this section, it will not apply to any Dispute we already knew about before the change.</p>
+
+<h2>25. Governing law and courts</h2>
+
+<p>These Terms and any Dispute are governed by the laws of the State of New Jersey and applicable U.S. federal law, without regard to conflict-of-law rules. For any Dispute that is not arbitrated, you and Sevora agree to the exclusive jurisdiction of the state courts located in Passaic County, New Jersey, and the United States District Court for the District of New Jersey.</p>
+
+<h2>26. Copyright complaints</h2>
+
+<p>We respect intellectual property rights. If you believe content on Sevora infringes your copyright, email <a href="mailto:support@sevora.me">support@sevora.me</a> with: your contact information; a description of the copyrighted work; where the infringing content is on Sevora; a statement that you have a good-faith belief the use is not authorized by the owner, its agent, or the law; a statement, under penalty of perjury, that your notice is accurate and that you are the owner or authorized to act for the owner; and your physical or electronic signature. We may remove the content and will close the accounts of repeat infringers where appropriate.</p>
+
+<h2>27. Changes to these Terms</h2>
+
+<p>We may update these Terms from time to time. When we do, we will change the "Last updated" date above. If a change is material, we will tell you in the app or by email before it takes effect. Fee increases follow the 30-day notice in Section 6. If you keep using Sevora after a change takes effect, the updated Terms apply to you. If you do not agree to a change, stop using Sevora and delete your account.</p>
+
+<h2>28. General</h2>
+
+<ul>
+  <li><strong>Transfer.</strong> We may assign or transfer these Terms, and our rights and obligations under them, without your consent, including to a company formed to operate Sevora or in a merger, acquisition, or sale of assets. You may not assign or transfer these Terms without our written consent.</li>
+  <li><strong>Electronic notices.</strong> You agree to receive notices and communications from us electronically, in the app or by email, and that they meet any legal requirement that communications be in writing.</li>
+  <li><strong>Entire agreement.</strong> These Terms, the Privacy Policy, and any terms shown to you in the app for a specific feature are the entire agreement between you and Sevora about Sevora.</li>
+  <li><strong>Severability.</strong> If any part of these Terms is found unenforceable, it will be enforced to the maximum extent allowed and the rest stays in effect, except as stated in Section 24.</li>
+  <li><strong>No waiver.</strong> If we do not enforce a part of these Terms, that is not a waiver of our right to enforce it later.</li>
+  <li><strong>Events beyond our control.</strong> We are not responsible for any delay or failure caused by things outside our reasonable control, such as outages of internet, hosting, or payment services, natural disasters, or government action.</li>
+  <li><strong>Relationship.</strong> Nothing in these Terms creates an employment, agency (except the limited payment agency in Section 4), partnership, or joint venture relationship between you and Sevora.</li>
+  <li><strong>Your rights under state law.</strong> Sevora may be used in more than one state. Some states give consumers rights that cannot be waived by contract. Nothing in these Terms takes away those rights, and any part of these Terms that conflicts with them applies only as far as the law allows.</li>
+  <li><strong>Language.</strong> If we provide these Terms in another language, the English version controls if there is any conflict.</li>
+  <li><strong>Headings</strong> are for convenience only and do not change the meaning of these Terms.</li>
+</ul>
+
+<h2>29. Contact</h2>
+
+<p>Questions, complaints, or claims about these Terms or the app:</p>
+<p>
+  <strong>Sevora</strong><br>
+  Junior Martinez<br>
+  16 5th Street<br>
+  Wayne, NJ 07470<br>
+  United States<br>
+  <a href="mailto:support@sevora.me">support@sevora.me</a>
+</p>
+
+<footer>
+  &copy; 2026 Sevora. All rights reserved. &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="index.html">Home</a>
+</footer>
+
+</div>
 </body>
 </html>
